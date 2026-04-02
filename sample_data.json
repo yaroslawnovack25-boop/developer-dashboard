@@ -1,0 +1,1790 @@
+{
+  "snapshot_date": "2026-03-26",
+  "generated_at": "2026-03-26T11:19:01.295386",
+  "objects": [
+    {
+      "object_id": "OBJ001",
+      "object_name": "ЖК \"Северный квартал\"",
+      "object_type": "ЖК",
+      "region": "Москва",
+      "project_manager": "Иванов И.И.",
+      "total_budget": 2500000000,
+      "overall_status": "GREEN",
+      "completion_pct": 87.0,
+      "risk_index": 15.0,
+      "scenario": "good",
+      "financial_status": "GREEN",
+      "production_status": "GREEN",
+      "mto_status": "GREEN",
+      "hr_status": "GREEN",
+      "quality_status": "YELLOW",
+      "admin_status": "GREEN",
+      "open_issues_count": 1,
+      "critical_issues": [],
+      "last_report_date": "2026-03-25",
+      "days_since_last_report": 0,
+      "history": [
+        {
+          "date": "2025-10-09",
+          "completion_pct": 66.5,
+          "plan_pct": 67.8
+        },
+        {
+          "date": "2025-10-16",
+          "completion_pct": 66.9,
+          "plan_pct": 68.7
+        },
+        {
+          "date": "2025-10-23",
+          "completion_pct": 70.8,
+          "plan_pct": 69.6
+        },
+        {
+          "date": "2025-10-30",
+          "completion_pct": 71.3,
+          "plan_pct": 70.5
+        },
+        {
+          "date": "2025-11-06",
+          "completion_pct": 73.4,
+          "plan_pct": 71.4
+        },
+        {
+          "date": "2025-11-13",
+          "completion_pct": 69.3,
+          "plan_pct": 72.3
+        },
+        {
+          "date": "2025-11-20",
+          "completion_pct": 72.1,
+          "plan_pct": 73.2
+        },
+        {
+          "date": "2025-11-27",
+          "completion_pct": 70.6,
+          "plan_pct": 74.1
+        },
+        {
+          "date": "2025-12-04",
+          "completion_pct": 72.5,
+          "plan_pct": 75.0
+        },
+        {
+          "date": "2025-12-11",
+          "completion_pct": 75.0,
+          "plan_pct": 75.9
+        },
+        {
+          "date": "2025-12-18",
+          "completion_pct": 73.0,
+          "plan_pct": 76.8
+        },
+        {
+          "date": "2025-12-25",
+          "completion_pct": 74.8,
+          "plan_pct": 77.7
+        },
+        {
+          "date": "2026-01-01",
+          "completion_pct": 78.3,
+          "plan_pct": 78.6
+        },
+        {
+          "date": "2026-01-08",
+          "completion_pct": 78.5,
+          "plan_pct": 79.5
+        },
+        {
+          "date": "2026-01-15",
+          "completion_pct": 77.3,
+          "plan_pct": 80.4
+        },
+        {
+          "date": "2026-01-22",
+          "completion_pct": 80.3,
+          "plan_pct": 81.3
+        },
+        {
+          "date": "2026-01-29",
+          "completion_pct": 82.5,
+          "plan_pct": 82.2
+        },
+        {
+          "date": "2026-02-05",
+          "completion_pct": 78.4,
+          "plan_pct": 83.1
+        },
+        {
+          "date": "2026-02-12",
+          "completion_pct": 84.0,
+          "plan_pct": 84.0
+        },
+        {
+          "date": "2026-02-19",
+          "completion_pct": 84.2,
+          "plan_pct": 84.9
+        },
+        {
+          "date": "2026-02-26",
+          "completion_pct": 82.8,
+          "plan_pct": 85.8
+        },
+        {
+          "date": "2026-03-05",
+          "completion_pct": 82.5,
+          "plan_pct": 86.7
+        },
+        {
+          "date": "2026-03-12",
+          "completion_pct": 88.1,
+          "plan_pct": 87.6
+        },
+        {
+          "date": "2026-03-19",
+          "completion_pct": 85.2,
+          "plan_pct": 88.5
+        }
+      ],
+      "financial_rows": [
+        {
+          "row_name": "СМР — нулевой цикл",
+          "plan": 124144720,
+          "fact": 127133385,
+          "delta": 2988665,
+          "delta_pct": 2.4,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — коробка",
+          "plan": 466123702,
+          "fact": 452680124,
+          "delta": -13443578,
+          "delta_pct": -2.9,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — отделка",
+          "plan": 261248090,
+          "fact": 266733984,
+          "delta": 5485895,
+          "delta_pct": 2.1,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — инженерные системы",
+          "plan": 484302052,
+          "fact": 484194155,
+          "delta": -107897,
+          "delta_pct": -0.0,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — благоустройство",
+          "plan": 187067899,
+          "fact": 167157259,
+          "delta": -19910640,
+          "delta_pct": -10.6,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Проектирование",
+          "plan": 130176512,
+          "fact": 128623032,
+          "delta": -1553480,
+          "delta_pct": -1.2,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Технадзор",
+          "plan": 248641208,
+          "fact": 230089150,
+          "delta": -18552058,
+          "delta_pct": -7.5,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Прочие затраты",
+          "plan": 387169772,
+          "fact": 351973551,
+          "delta": -35196222,
+          "delta_pct": -9.1,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "ИТОГО",
+          "plan": 2288873955,
+          "fact": 2208584640,
+          "delta": -80289315,
+          "delta_pct": -3.5,
+          "status": "GREEN"
+        }
+      ],
+      "production_rows": [
+        {
+          "row_name": "Земляные работы",
+          "plan": 239.7,
+          "fact": 221.1,
+          "delta": -18.6,
+          "completion_pct": 92.3,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Фундаменты",
+          "plan": 358.7,
+          "fact": 289.5,
+          "delta": -69.2,
+          "completion_pct": 80.7,
+          "status": "RED"
+        },
+        {
+          "row_name": "Стены подвала",
+          "plan": 216.6,
+          "fact": 215.0,
+          "delta": -1.6,
+          "completion_pct": 99.3,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Перекрытия",
+          "plan": 432.2,
+          "fact": 389.4,
+          "delta": -42.8,
+          "completion_pct": 90.1,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Стены надземной части",
+          "plan": 137.8,
+          "fact": 128.0,
+          "delta": -9.8,
+          "completion_pct": 92.9,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Кровля",
+          "plan": 299.5,
+          "fact": 273.1,
+          "delta": -26.3,
+          "completion_pct": 91.2,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Фасад",
+          "plan": 76.8,
+          "fact": 74.8,
+          "delta": -2.0,
+          "completion_pct": 97.4,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Внутренняя отделка",
+          "plan": 102.4,
+          "fact": 93.8,
+          "delta": -8.6,
+          "completion_pct": 91.6,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Инженерные системы",
+          "plan": 496.4,
+          "fact": 471.5,
+          "delta": -24.8,
+          "completion_pct": 95.0,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Благоустройство",
+          "plan": 129.9,
+          "fact": 116.4,
+          "delta": -13.6,
+          "completion_pct": 89.6,
+          "status": "YELLOW"
+        }
+      ],
+      "issues": [
+        {
+          "id": 1,
+          "object_id": "OBJ001",
+          "title": "Требуется продление разрешения на строительство (осталось 45 дней)",
+          "severity": "WARNING",
+          "block_type": "ADMIN",
+          "status": "OPEN",
+          "created_at": "2026-03-22",
+          "due_date": "2026-03-27",
+          "responsible_name": "Сидоров Д.К."
+        }
+      ]
+    },
+    {
+      "object_id": "OBJ002",
+      "object_name": "ЖК \"Солнечный\"",
+      "object_type": "ЖК",
+      "region": "Краснодар",
+      "project_manager": "Петров П.П.",
+      "total_budget": 1800000000,
+      "overall_status": "YELLOW",
+      "completion_pct": 71.0,
+      "risk_index": 48.0,
+      "scenario": "mto_problem",
+      "financial_status": "YELLOW",
+      "production_status": "YELLOW",
+      "mto_status": "RED",
+      "hr_status": "YELLOW",
+      "quality_status": "GREEN",
+      "admin_status": "GREEN",
+      "open_issues_count": 3,
+      "critical_issues": [
+        "Дефицит арматуры: остаток 12 т при норме 45 т"
+      ],
+      "last_report_date": "2026-03-26",
+      "days_since_last_report": 0,
+      "history": [
+        {
+          "date": "2025-10-09",
+          "completion_pct": 53.4,
+          "plan_pct": 51.8
+        },
+        {
+          "date": "2025-10-16",
+          "completion_pct": 52.8,
+          "plan_pct": 52.7
+        },
+        {
+          "date": "2025-10-23",
+          "completion_pct": 55.1,
+          "plan_pct": 53.6
+        },
+        {
+          "date": "2025-10-30",
+          "completion_pct": 54.4,
+          "plan_pct": 54.5
+        },
+        {
+          "date": "2025-11-06",
+          "completion_pct": 52.0,
+          "plan_pct": 55.4
+        },
+        {
+          "date": "2025-11-13",
+          "completion_pct": 54.7,
+          "plan_pct": 56.3
+        },
+        {
+          "date": "2025-11-20",
+          "completion_pct": 53.7,
+          "plan_pct": 57.2
+        },
+        {
+          "date": "2025-11-27",
+          "completion_pct": 60.0,
+          "plan_pct": 58.1
+        },
+        {
+          "date": "2025-12-04",
+          "completion_pct": 60.5,
+          "plan_pct": 59.0
+        },
+        {
+          "date": "2025-12-11",
+          "completion_pct": 61.0,
+          "plan_pct": 59.9
+        },
+        {
+          "date": "2025-12-18",
+          "completion_pct": 58.6,
+          "plan_pct": 60.8
+        },
+        {
+          "date": "2025-12-25",
+          "completion_pct": 57.9,
+          "plan_pct": 61.7
+        },
+        {
+          "date": "2026-01-01",
+          "completion_pct": 63.7,
+          "plan_pct": 62.6
+        },
+        {
+          "date": "2026-01-08",
+          "completion_pct": 64.9,
+          "plan_pct": 63.5
+        },
+        {
+          "date": "2026-01-15",
+          "completion_pct": 60.5,
+          "plan_pct": 64.4
+        },
+        {
+          "date": "2026-01-22",
+          "completion_pct": 63.7,
+          "plan_pct": 65.3
+        },
+        {
+          "date": "2026-01-29",
+          "completion_pct": 62.0,
+          "plan_pct": 66.2
+        },
+        {
+          "date": "2026-02-05",
+          "completion_pct": 67.0,
+          "plan_pct": 67.1
+        },
+        {
+          "date": "2026-02-12",
+          "completion_pct": 67.8,
+          "plan_pct": 68.0
+        },
+        {
+          "date": "2026-02-19",
+          "completion_pct": 64.8,
+          "plan_pct": 68.9
+        },
+        {
+          "date": "2026-02-26",
+          "completion_pct": 67.7,
+          "plan_pct": 69.8
+        },
+        {
+          "date": "2026-03-05",
+          "completion_pct": 68.9,
+          "plan_pct": 70.7
+        },
+        {
+          "date": "2026-03-12",
+          "completion_pct": 68.0,
+          "plan_pct": 71.6
+        },
+        {
+          "date": "2026-03-19",
+          "completion_pct": 72.4,
+          "plan_pct": 72.5
+        }
+      ],
+      "financial_rows": [
+        {
+          "row_name": "СМР — нулевой цикл",
+          "plan": 159935603,
+          "fact": 155406280,
+          "delta": -4529323,
+          "delta_pct": -2.8,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — коробка",
+          "plan": 103125968,
+          "fact": 108197228,
+          "delta": 5071260,
+          "delta_pct": 4.9,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — отделка",
+          "plan": 168993800,
+          "fact": 152190867,
+          "delta": -16802933,
+          "delta_pct": -9.9,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "СМР — инженерные системы",
+          "plan": 143108110,
+          "fact": 131533455,
+          "delta": -11574655,
+          "delta_pct": -8.1,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "СМР — благоустройство",
+          "plan": 71093115,
+          "fact": 65328892,
+          "delta": -5764222,
+          "delta_pct": -8.1,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Проектирование",
+          "plan": 269734467,
+          "fact": 248280000,
+          "delta": -21454467,
+          "delta_pct": -8.0,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Технадзор",
+          "plan": 104623161,
+          "fact": 108707379,
+          "delta": 4084218,
+          "delta_pct": 3.9,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Прочие затраты",
+          "plan": 183040977,
+          "fact": 186202917,
+          "delta": 3161939,
+          "delta_pct": 1.7,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "ИТОГО",
+          "plan": 1203655200,
+          "fact": 1155847017,
+          "delta": -47808182,
+          "delta_pct": -4.0,
+          "status": "GREEN"
+        }
+      ],
+      "production_rows": [
+        {
+          "row_name": "Земляные работы",
+          "plan": 195.2,
+          "fact": 187.5,
+          "delta": -7.7,
+          "completion_pct": 96.0,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Фундаменты",
+          "plan": 378.6,
+          "fact": 331.1,
+          "delta": -47.5,
+          "completion_pct": 87.5,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Стены подвала",
+          "plan": 128.1,
+          "fact": 114.3,
+          "delta": -13.7,
+          "completion_pct": 89.3,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Перекрытия",
+          "plan": 128.0,
+          "fact": 126.7,
+          "delta": -1.3,
+          "completion_pct": 98.9,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Стены надземной части",
+          "plan": 71.6,
+          "fact": 72.5,
+          "delta": 0.9,
+          "completion_pct": 101.3,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Кровля",
+          "plan": 349.6,
+          "fact": 296.1,
+          "delta": -53.5,
+          "completion_pct": 84.7,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Фасад",
+          "plan": 80.8,
+          "fact": 69.3,
+          "delta": -11.4,
+          "completion_pct": 85.8,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Внутренняя отделка",
+          "plan": 265.9,
+          "fact": 271.0,
+          "delta": 5.1,
+          "completion_pct": 101.9,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Инженерные системы",
+          "plan": 267.1,
+          "fact": 270.6,
+          "delta": 3.5,
+          "completion_pct": 101.3,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Благоустройство",
+          "plan": 175.3,
+          "fact": 162.8,
+          "delta": -12.5,
+          "completion_pct": 92.9,
+          "status": "YELLOW"
+        }
+      ],
+      "issues": [
+        {
+          "id": 1,
+          "object_id": "OBJ002",
+          "title": "Дефицит арматуры: остаток 12 т при норме 45 т",
+          "severity": "CRITICAL",
+          "block_type": "MTO",
+          "status": "OPEN",
+          "created_at": "2026-03-09",
+          "due_date": "2026-03-28",
+          "responsible_name": "Сидоров Д.К."
+        },
+        {
+          "id": 2,
+          "object_id": "OBJ002",
+          "title": "Задержка поставки бетона на 5 дней",
+          "severity": "WARNING",
+          "block_type": "MTO",
+          "status": "OPEN",
+          "created_at": "2026-03-16",
+          "due_date": "2026-04-04",
+          "responsible_name": "Сидоров Д.К."
+        },
+        {
+          "id": 3,
+          "object_id": "OBJ002",
+          "title": "Нехватка монтажников 8 чел.",
+          "severity": "WARNING",
+          "block_type": "HR",
+          "status": "OPEN",
+          "created_at": "2026-03-19",
+          "due_date": "2026-03-29",
+          "responsible_name": "Петрова М.В."
+        }
+      ]
+    },
+    {
+      "object_id": "OBJ003",
+      "object_name": "Бизнес-центр \"Горизонт\"",
+      "object_type": "БЦ",
+      "region": "Москва",
+      "project_manager": "Сидоров С.С.",
+      "total_budget": 3200000000,
+      "overall_status": "RED",
+      "completion_pct": 61.0,
+      "risk_index": 78.5,
+      "scenario": "financial_crisis",
+      "financial_status": "RED",
+      "production_status": "RED",
+      "mto_status": "YELLOW",
+      "hr_status": "GREEN",
+      "quality_status": "YELLOW",
+      "admin_status": "GREEN",
+      "open_issues_count": 4,
+      "critical_issues": [
+        "Финансовое отклонение -23%",
+        "Задержка оплаты подрядчику ООО 'СтройМонтаж'",
+        "Отставание по СМР 18 дней"
+      ],
+      "last_report_date": "2026-03-26",
+      "days_since_last_report": 1,
+      "history": [
+        {
+          "date": "2025-10-09",
+          "completion_pct": 42.4,
+          "plan_pct": 41.8
+        },
+        {
+          "date": "2025-10-16",
+          "completion_pct": 43.3,
+          "plan_pct": 42.7
+        },
+        {
+          "date": "2025-10-23",
+          "completion_pct": 42.9,
+          "plan_pct": 43.6
+        },
+        {
+          "date": "2025-10-30",
+          "completion_pct": 44.7,
+          "plan_pct": 44.5
+        },
+        {
+          "date": "2025-11-06",
+          "completion_pct": 45.1,
+          "plan_pct": 45.4
+        },
+        {
+          "date": "2025-11-13",
+          "completion_pct": 48.4,
+          "plan_pct": 46.3
+        },
+        {
+          "date": "2025-11-20",
+          "completion_pct": 44.8,
+          "plan_pct": 47.2
+        },
+        {
+          "date": "2025-11-27",
+          "completion_pct": 48.7,
+          "plan_pct": 48.1
+        },
+        {
+          "date": "2025-12-04",
+          "completion_pct": 46.6,
+          "plan_pct": 49.0
+        },
+        {
+          "date": "2025-12-11",
+          "completion_pct": 48.4,
+          "plan_pct": 49.9
+        },
+        {
+          "date": "2025-12-18",
+          "completion_pct": 50.8,
+          "plan_pct": 50.8
+        },
+        {
+          "date": "2025-12-25",
+          "completion_pct": 49.4,
+          "plan_pct": 51.7
+        },
+        {
+          "date": "2026-01-01",
+          "completion_pct": 50.3,
+          "plan_pct": 52.6
+        },
+        {
+          "date": "2026-01-08",
+          "completion_pct": 53.7,
+          "plan_pct": 53.5
+        },
+        {
+          "date": "2026-01-15",
+          "completion_pct": 50.4,
+          "plan_pct": 54.4
+        },
+        {
+          "date": "2026-01-22",
+          "completion_pct": 53.5,
+          "plan_pct": 55.3
+        },
+        {
+          "date": "2026-01-29",
+          "completion_pct": 57.6,
+          "plan_pct": 56.2
+        },
+        {
+          "date": "2026-02-05",
+          "completion_pct": 58.4,
+          "plan_pct": 57.1
+        },
+        {
+          "date": "2026-02-12",
+          "completion_pct": 53.6,
+          "plan_pct": 58.0
+        },
+        {
+          "date": "2026-02-19",
+          "completion_pct": 55.3,
+          "plan_pct": 58.9
+        },
+        {
+          "date": "2026-02-26",
+          "completion_pct": 56.4,
+          "plan_pct": 59.8
+        },
+        {
+          "date": "2026-03-05",
+          "completion_pct": 61.2,
+          "plan_pct": 60.7
+        },
+        {
+          "date": "2026-03-12",
+          "completion_pct": 61.7,
+          "plan_pct": 61.6
+        },
+        {
+          "date": "2026-03-19",
+          "completion_pct": 62.5,
+          "plan_pct": 62.5
+        }
+      ],
+      "financial_rows": [
+        {
+          "row_name": "СМР — нулевой цикл",
+          "plan": 221699899,
+          "fact": 171831110,
+          "delta": -49868789,
+          "delta_pct": -22.5,
+          "status": "RED"
+        },
+        {
+          "row_name": "СМР — коробка",
+          "plan": 344840096,
+          "fact": 257973651,
+          "delta": -86866445,
+          "delta_pct": -25.2,
+          "status": "RED"
+        },
+        {
+          "row_name": "СМР — отделка",
+          "plan": 404741121,
+          "fact": 303356833,
+          "delta": -101384289,
+          "delta_pct": -25.0,
+          "status": "RED"
+        },
+        {
+          "row_name": "СМР — инженерные системы",
+          "plan": 128008869,
+          "fact": 85260998,
+          "delta": -42747871,
+          "delta_pct": -33.4,
+          "status": "RED"
+        },
+        {
+          "row_name": "СМР — благоустройство",
+          "plan": 191709821,
+          "fact": 145247379,
+          "delta": -46462442,
+          "delta_pct": -24.2,
+          "status": "RED"
+        },
+        {
+          "row_name": "Проектирование",
+          "plan": 330087903,
+          "fact": 238745905,
+          "delta": -91341998,
+          "delta_pct": -27.7,
+          "status": "RED"
+        },
+        {
+          "row_name": "Технадзор",
+          "plan": 407590991,
+          "fact": 290830995,
+          "delta": -116759997,
+          "delta_pct": -28.6,
+          "status": "RED"
+        },
+        {
+          "row_name": "Прочие затраты",
+          "plan": 81689754,
+          "fact": 60905185,
+          "delta": -20784569,
+          "delta_pct": -25.4,
+          "status": "RED"
+        },
+        {
+          "row_name": "ИТОГО",
+          "plan": 2110368454,
+          "fact": 1554152055,
+          "delta": -556216398,
+          "delta_pct": -26.4,
+          "status": "RED"
+        }
+      ],
+      "production_rows": [
+        {
+          "row_name": "Земляные работы",
+          "plan": 146.8,
+          "fact": 89.7,
+          "delta": -57.1,
+          "completion_pct": 61.1,
+          "status": "RED"
+        },
+        {
+          "row_name": "Фундаменты",
+          "plan": 385.7,
+          "fact": 265.1,
+          "delta": -120.6,
+          "completion_pct": 68.7,
+          "status": "RED"
+        },
+        {
+          "row_name": "Стены подвала",
+          "plan": 93.6,
+          "fact": 67.3,
+          "delta": -26.3,
+          "completion_pct": 71.9,
+          "status": "RED"
+        },
+        {
+          "row_name": "Перекрытия",
+          "plan": 270.2,
+          "fact": 166.3,
+          "delta": -103.9,
+          "completion_pct": 61.5,
+          "status": "RED"
+        },
+        {
+          "row_name": "Стены надземной части",
+          "plan": 337.2,
+          "fact": 210.2,
+          "delta": -127.1,
+          "completion_pct": 62.3,
+          "status": "RED"
+        },
+        {
+          "row_name": "Кровля",
+          "plan": 366.3,
+          "fact": 268.2,
+          "delta": -98.1,
+          "completion_pct": 73.2,
+          "status": "RED"
+        },
+        {
+          "row_name": "Фасад",
+          "plan": 337.8,
+          "fact": 243.3,
+          "delta": -94.5,
+          "completion_pct": 72.0,
+          "status": "RED"
+        },
+        {
+          "row_name": "Внутренняя отделка",
+          "plan": 341.9,
+          "fact": 210.7,
+          "delta": -131.2,
+          "completion_pct": 61.6,
+          "status": "RED"
+        },
+        {
+          "row_name": "Инженерные системы",
+          "plan": 365.1,
+          "fact": 244.3,
+          "delta": -120.8,
+          "completion_pct": 66.9,
+          "status": "RED"
+        },
+        {
+          "row_name": "Благоустройство",
+          "plan": 203.2,
+          "fact": 127.8,
+          "delta": -75.4,
+          "completion_pct": 62.9,
+          "status": "RED"
+        }
+      ],
+      "issues": [
+        {
+          "id": 1,
+          "object_id": "OBJ003",
+          "title": "Финансовое отклонение -23%",
+          "severity": "CRITICAL",
+          "block_type": "FINANCIAL",
+          "status": "OPEN",
+          "created_at": "2026-03-09",
+          "due_date": "2026-03-28",
+          "responsible_name": "Иванов А.С."
+        },
+        {
+          "id": 2,
+          "object_id": "OBJ003",
+          "title": "Задержка оплаты подрядчику ООО 'СтройМонтаж'",
+          "severity": "CRITICAL",
+          "block_type": "FINANCIAL",
+          "status": "OPEN",
+          "created_at": "2026-03-23",
+          "due_date": "2026-04-05",
+          "responsible_name": "Иванов А.С."
+        },
+        {
+          "id": 3,
+          "object_id": "OBJ003",
+          "title": "Кассовый разрыв в марте 15 млн руб.",
+          "severity": "WARNING",
+          "block_type": "FINANCIAL",
+          "status": "OPEN",
+          "created_at": "2026-03-18",
+          "due_date": "2026-04-02",
+          "responsible_name": "Иванов А.С."
+        },
+        {
+          "id": 4,
+          "object_id": "OBJ003",
+          "title": "Отставание по СМР 18 дней",
+          "severity": "CRITICAL",
+          "block_type": "PRODUCTION",
+          "status": "OPEN",
+          "created_at": "2026-03-07",
+          "due_date": "2026-03-30",
+          "responsible_name": "Сидоров Д.К."
+        }
+      ]
+    },
+    {
+      "object_id": "OBJ004",
+      "object_name": "ЖК \"Парковый\"",
+      "object_type": "ЖК",
+      "region": "Сочи",
+      "project_manager": "Козлов К.К.",
+      "total_budget": 1200000000,
+      "overall_status": "GREEN",
+      "completion_pct": 94.0,
+      "risk_index": 8.0,
+      "scenario": "excellent",
+      "financial_status": "GREEN",
+      "production_status": "GREEN",
+      "mto_status": "GREEN",
+      "hr_status": "GREEN",
+      "quality_status": "GREEN",
+      "admin_status": "GREEN",
+      "open_issues_count": 0,
+      "critical_issues": [],
+      "last_report_date": "2026-03-25",
+      "days_since_last_report": 1,
+      "history": [
+        {
+          "date": "2025-10-09",
+          "completion_pct": 73.9,
+          "plan_pct": 74.8
+        },
+        {
+          "date": "2025-10-16",
+          "completion_pct": 75.7,
+          "plan_pct": 75.7
+        },
+        {
+          "date": "2025-10-23",
+          "completion_pct": 77.5,
+          "plan_pct": 76.6
+        },
+        {
+          "date": "2025-10-30",
+          "completion_pct": 79.3,
+          "plan_pct": 77.5
+        },
+        {
+          "date": "2025-11-06",
+          "completion_pct": 77.0,
+          "plan_pct": 78.4
+        },
+        {
+          "date": "2025-11-13",
+          "completion_pct": 76.0,
+          "plan_pct": 79.3
+        },
+        {
+          "date": "2025-11-20",
+          "completion_pct": 81.9,
+          "plan_pct": 80.2
+        },
+        {
+          "date": "2025-11-27",
+          "completion_pct": 79.0,
+          "plan_pct": 81.1
+        },
+        {
+          "date": "2025-12-04",
+          "completion_pct": 81.7,
+          "plan_pct": 82.0
+        },
+        {
+          "date": "2025-12-11",
+          "completion_pct": 84.9,
+          "plan_pct": 82.9
+        },
+        {
+          "date": "2025-12-18",
+          "completion_pct": 80.0,
+          "plan_pct": 83.8
+        },
+        {
+          "date": "2025-12-25",
+          "completion_pct": 84.2,
+          "plan_pct": 84.7
+        },
+        {
+          "date": "2026-01-01",
+          "completion_pct": 83.5,
+          "plan_pct": 85.6
+        },
+        {
+          "date": "2026-01-08",
+          "completion_pct": 86.9,
+          "plan_pct": 86.5
+        },
+        {
+          "date": "2026-01-15",
+          "completion_pct": 85.6,
+          "plan_pct": 87.4
+        },
+        {
+          "date": "2026-01-22",
+          "completion_pct": 89.7,
+          "plan_pct": 88.3
+        },
+        {
+          "date": "2026-01-29",
+          "completion_pct": 85.3,
+          "plan_pct": 89.2
+        },
+        {
+          "date": "2026-02-05",
+          "completion_pct": 90.8,
+          "plan_pct": 90.1
+        },
+        {
+          "date": "2026-02-12",
+          "completion_pct": 87.3,
+          "plan_pct": 91.0
+        },
+        {
+          "date": "2026-02-19",
+          "completion_pct": 87.3,
+          "plan_pct": 91.9
+        },
+        {
+          "date": "2026-02-26",
+          "completion_pct": 90.4,
+          "plan_pct": 92.8
+        },
+        {
+          "date": "2026-03-05",
+          "completion_pct": 91.7,
+          "plan_pct": 93.7
+        },
+        {
+          "date": "2026-03-12",
+          "completion_pct": 94.2,
+          "plan_pct": 94.6
+        },
+        {
+          "date": "2026-03-19",
+          "completion_pct": 94.3,
+          "plan_pct": 95.5
+        }
+      ],
+      "financial_rows": [
+        {
+          "row_name": "СМР — нулевой цикл",
+          "plan": 274198571,
+          "fact": 268673952,
+          "delta": -5524620,
+          "delta_pct": -2.0,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — коробка",
+          "plan": 281245547,
+          "fact": 281571165,
+          "delta": 325618,
+          "delta_pct": 0.1,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — отделка",
+          "plan": 77627244,
+          "fact": 77266753,
+          "delta": -360491,
+          "delta_pct": -0.5,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — инженерные системы",
+          "plan": 124799765,
+          "fact": 124515300,
+          "delta": -284466,
+          "delta_pct": -0.2,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — благоустройство",
+          "plan": 200179623,
+          "fact": 201662299,
+          "delta": 1482676,
+          "delta_pct": 0.7,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Проектирование",
+          "plan": 178239667,
+          "fact": 180322621,
+          "delta": 2082955,
+          "delta_pct": 1.2,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Технадзор",
+          "plan": 97620156,
+          "fact": 97652672,
+          "delta": 32515,
+          "delta_pct": 0.0,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Прочие затраты",
+          "plan": 152400646,
+          "fact": 151723789,
+          "delta": -676857,
+          "delta_pct": -0.4,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "ИТОГО",
+          "plan": 1386311220,
+          "fact": 1383388550,
+          "delta": -2922670,
+          "delta_pct": -0.2,
+          "status": "GREEN"
+        }
+      ],
+      "production_rows": [
+        {
+          "row_name": "Земляные работы",
+          "plan": 357.8,
+          "fact": 366.1,
+          "delta": 8.3,
+          "completion_pct": 102.3,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Фундаменты",
+          "plan": 83.4,
+          "fact": 83.0,
+          "delta": -0.4,
+          "completion_pct": 99.5,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Стены подвала",
+          "plan": 162.8,
+          "fact": 165.8,
+          "delta": 3.1,
+          "completion_pct": 101.9,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Перекрытия",
+          "plan": 288.3,
+          "fact": 296.2,
+          "delta": 7.9,
+          "completion_pct": 102.7,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Стены надземной части",
+          "plan": 276.8,
+          "fact": 288.3,
+          "delta": 11.5,
+          "completion_pct": 104.1,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Кровля",
+          "plan": 401.8,
+          "fact": 415.6,
+          "delta": 13.8,
+          "completion_pct": 103.4,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Фасад",
+          "plan": 351.2,
+          "fact": 344.1,
+          "delta": -7.1,
+          "completion_pct": 98.0,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Внутренняя отделка",
+          "plan": 290.1,
+          "fact": 288.8,
+          "delta": -1.3,
+          "completion_pct": 99.5,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Инженерные системы",
+          "plan": 333.6,
+          "fact": 335.0,
+          "delta": 1.4,
+          "completion_pct": 100.4,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Благоустройство",
+          "plan": 330.6,
+          "fact": 332.6,
+          "delta": 2.0,
+          "completion_pct": 100.6,
+          "status": "GREEN"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "object_id": "OBJ005",
+      "object_name": "ТЦ \"Меридиан\"",
+      "object_type": "ТЦ",
+      "region": "Екатеринбург",
+      "project_manager": "Новиков Н.Н.",
+      "total_budget": 2100000000,
+      "overall_status": "YELLOW",
+      "completion_pct": 78.0,
+      "risk_index": 42.0,
+      "scenario": "quality_issues",
+      "financial_status": "YELLOW",
+      "production_status": "YELLOW",
+      "mto_status": "GREEN",
+      "hr_status": "GREEN",
+      "quality_status": "RED",
+      "admin_status": "RED",
+      "open_issues_count": 4,
+      "critical_issues": [
+        "Предписание Ростехнадзора №123 — срок истёк",
+        "Несоответствие бетона по прочности (партия 05.03)"
+      ],
+      "last_report_date": "2026-03-25",
+      "days_since_last_report": 1,
+      "history": [
+        {
+          "date": "2025-10-09",
+          "completion_pct": 56.7,
+          "plan_pct": 58.8
+        },
+        {
+          "date": "2025-10-16",
+          "completion_pct": 58.9,
+          "plan_pct": 59.7
+        },
+        {
+          "date": "2025-10-23",
+          "completion_pct": 58.3,
+          "plan_pct": 60.6
+        },
+        {
+          "date": "2025-10-30",
+          "completion_pct": 59.5,
+          "plan_pct": 61.5
+        },
+        {
+          "date": "2025-11-06",
+          "completion_pct": 61.5,
+          "plan_pct": 62.4
+        },
+        {
+          "date": "2025-11-13",
+          "completion_pct": 61.8,
+          "plan_pct": 63.3
+        },
+        {
+          "date": "2025-11-20",
+          "completion_pct": 63.4,
+          "plan_pct": 64.2
+        },
+        {
+          "date": "2025-11-27",
+          "completion_pct": 61.8,
+          "plan_pct": 65.1
+        },
+        {
+          "date": "2025-12-04",
+          "completion_pct": 67.2,
+          "plan_pct": 66.0
+        },
+        {
+          "date": "2025-12-11",
+          "completion_pct": 65.3,
+          "plan_pct": 66.9
+        },
+        {
+          "date": "2025-12-18",
+          "completion_pct": 68.4,
+          "plan_pct": 67.8
+        },
+        {
+          "date": "2025-12-25",
+          "completion_pct": 70.3,
+          "plan_pct": 68.7
+        },
+        {
+          "date": "2026-01-01",
+          "completion_pct": 65.5,
+          "plan_pct": 69.6
+        },
+        {
+          "date": "2026-01-08",
+          "completion_pct": 71.5,
+          "plan_pct": 70.5
+        },
+        {
+          "date": "2026-01-15",
+          "completion_pct": 70.5,
+          "plan_pct": 71.4
+        },
+        {
+          "date": "2026-01-22",
+          "completion_pct": 70.7,
+          "plan_pct": 72.3
+        },
+        {
+          "date": "2026-01-29",
+          "completion_pct": 74.3,
+          "plan_pct": 73.2
+        },
+        {
+          "date": "2026-02-05",
+          "completion_pct": 71.2,
+          "plan_pct": 74.1
+        },
+        {
+          "date": "2026-02-12",
+          "completion_pct": 72.5,
+          "plan_pct": 75.0
+        },
+        {
+          "date": "2026-02-19",
+          "completion_pct": 76.3,
+          "plan_pct": 75.9
+        },
+        {
+          "date": "2026-02-26",
+          "completion_pct": 76.8,
+          "plan_pct": 76.8
+        },
+        {
+          "date": "2026-03-05",
+          "completion_pct": 75.8,
+          "plan_pct": 77.7
+        },
+        {
+          "date": "2026-03-12",
+          "completion_pct": 77.8,
+          "plan_pct": 78.6
+        },
+        {
+          "date": "2026-03-19",
+          "completion_pct": 79.0,
+          "plan_pct": 79.5
+        }
+      ],
+      "financial_rows": [
+        {
+          "row_name": "СМР — нулевой цикл",
+          "plan": 373908519,
+          "fact": 346388479,
+          "delta": -27520040,
+          "delta_pct": -7.4,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "СМР — коробка",
+          "plan": 202644399,
+          "fact": 205822713,
+          "delta": 3178314,
+          "delta_pct": 1.6,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — отделка",
+          "plan": 369515642,
+          "fact": 386780424,
+          "delta": 17264782,
+          "delta_pct": 4.7,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — инженерные системы",
+          "plan": 380954208,
+          "fact": 378177036,
+          "delta": -2777172,
+          "delta_pct": -0.7,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "СМР — благоустройство",
+          "plan": 220766475,
+          "fact": 201094843,
+          "delta": -19671632,
+          "delta_pct": -8.9,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Проектирование",
+          "plan": 177315862,
+          "fact": 166211473,
+          "delta": -11104389,
+          "delta_pct": -6.3,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Технадзор",
+          "plan": 168509687,
+          "fact": 160364943,
+          "delta": -8144744,
+          "delta_pct": -4.8,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Прочие затраты",
+          "plan": 232956371,
+          "fact": 207064331,
+          "delta": -25892040,
+          "delta_pct": -11.1,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "ИТОГО",
+          "plan": 2126571163,
+          "fact": 2051904243,
+          "delta": -74666921,
+          "delta_pct": -3.5,
+          "status": "GREEN"
+        }
+      ],
+      "production_rows": [
+        {
+          "row_name": "Земляные работы",
+          "plan": 52.2,
+          "fact": 42.2,
+          "delta": -10.1,
+          "completion_pct": 80.7,
+          "status": "RED"
+        },
+        {
+          "row_name": "Фундаменты",
+          "plan": 322.6,
+          "fact": 291.6,
+          "delta": -30.9,
+          "completion_pct": 90.4,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Стены подвала",
+          "plan": 364.0,
+          "fact": 320.7,
+          "delta": -43.3,
+          "completion_pct": 88.1,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Перекрытия",
+          "plan": 507.2,
+          "fact": 424.1,
+          "delta": -83.2,
+          "completion_pct": 83.6,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Стены надземной части",
+          "plan": 291.3,
+          "fact": 291.2,
+          "delta": -0.1,
+          "completion_pct": 100.0,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Кровля",
+          "plan": 448.7,
+          "fact": 440.9,
+          "delta": -7.8,
+          "completion_pct": 98.3,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Фасад",
+          "plan": 362.9,
+          "fact": 354.6,
+          "delta": -8.3,
+          "completion_pct": 97.7,
+          "status": "GREEN"
+        },
+        {
+          "row_name": "Внутренняя отделка",
+          "plan": 278.7,
+          "fact": 263.6,
+          "delta": -15.2,
+          "completion_pct": 94.6,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Инженерные системы",
+          "plan": 291.3,
+          "fact": 264.5,
+          "delta": -26.8,
+          "completion_pct": 90.8,
+          "status": "YELLOW"
+        },
+        {
+          "row_name": "Благоустройство",
+          "plan": 186.4,
+          "fact": 155.4,
+          "delta": -31.0,
+          "completion_pct": 83.4,
+          "status": "YELLOW"
+        }
+      ],
+      "issues": [
+        {
+          "id": 1,
+          "object_id": "OBJ005",
+          "title": "12 открытых замечаний технадзора",
+          "severity": "WARNING",
+          "block_type": "QUALITY",
+          "status": "OPEN",
+          "created_at": "2026-03-18",
+          "due_date": "2026-03-31",
+          "responsible_name": "Петрова М.В."
+        },
+        {
+          "id": 2,
+          "object_id": "OBJ005",
+          "title": "Предписание Ростехнадзора №123 — срок истёк",
+          "severity": "CRITICAL",
+          "block_type": "ADMIN",
+          "status": "OPEN",
+          "created_at": "2026-03-23",
+          "due_date": "2026-03-31",
+          "responsible_name": "Иванов А.С."
+        },
+        {
+          "id": 3,
+          "object_id": "OBJ005",
+          "title": "Не закрыто 3 акта скрытых работ",
+          "severity": "WARNING",
+          "block_type": "QUALITY",
+          "status": "OPEN",
+          "created_at": "2026-03-17",
+          "due_date": "2026-04-01",
+          "responsible_name": "Петрова М.В."
+        },
+        {
+          "id": 4,
+          "object_id": "OBJ005",
+          "title": "Несоответствие бетона по прочности (партия 05.03)",
+          "severity": "CRITICAL",
+          "block_type": "QUALITY",
+          "status": "OPEN",
+          "created_at": "2026-03-08",
+          "due_date": "2026-03-28",
+          "responsible_name": "Иванов А.С."
+        }
+      ]
+    }
+  ],
+  "portfolio_kpi": {
+    "total_budget": 10800000000,
+    "total_plan": 9115779992,
+    "total_spent": 8353876505,
+    "avg_completion_pct": 78.2,
+    "objects_red": 1,
+    "objects_yellow": 2,
+    "objects_green": 2,
+    "total_open_issues": 12,
+    "total_objects": 5
+  },
+  "weekly_financial_series": [
+    {
+      "date": "2025-10-09",
+      "plan": 377155808,
+      "fact": 380896801
+    },
+    {
+      "date": "2025-10-16",
+      "plan": 386848985,
+      "fact": 345893304
+    },
+    {
+      "date": "2025-10-23",
+      "plan": 360490749,
+      "fact": 373094599
+    },
+    {
+      "date": "2025-10-30",
+      "plan": 363030488,
+      "fact": 335325620
+    },
+    {
+      "date": "2025-11-06",
+      "plan": 398851555,
+      "fact": 379333921
+    },
+    {
+      "date": "2025-11-13",
+      "plan": 392600575,
+      "fact": 352308458
+    },
+    {
+      "date": "2025-11-20",
+      "plan": 379391661,
+      "fact": 339461925
+    },
+    {
+      "date": "2025-11-27",
+      "plan": 378878399,
+      "fact": 341600456
+    },
+    {
+      "date": "2025-12-04",
+      "plan": 361467447,
+      "fact": 319653418
+    },
+    {
+      "date": "2025-12-11",
+      "plan": 387128565,
+      "fact": 395809803
+    },
+    {
+      "date": "2025-12-18",
+      "plan": 384062322,
+      "fact": 360567029
+    },
+    {
+      "date": "2025-12-25",
+      "plan": 356355319,
+      "fact": 311993319
+    },
+    {
+      "date": "2026-01-01",
+      "plan": 372715994,
+      "fact": 353219418
+    },
+    {
+      "date": "2026-01-08",
+      "plan": 360097917,
+      "fact": 334711524
+    },
+    {
+      "date": "2026-01-15",
+      "plan": 395916739,
+      "fact": 365462882
+    },
+    {
+      "date": "2026-01-22",
+      "plan": 343151631,
+      "fact": 304606844
+    },
+    {
+      "date": "2026-01-29",
+      "plan": 372562014,
+      "fact": 326349492
+    },
+    {
+      "date": "2026-02-05",
+      "plan": 392279362,
+      "fact": 354963671
+    },
+    {
+      "date": "2026-02-12",
+      "plan": 383886230,
+      "fact": 345138367
+    },
+    {
+      "date": "2026-02-19",
+      "plan": 417550693,
+      "fact": 395249038
+    },
+    {
+      "date": "2026-02-26",
+      "plan": 368566978,
+      "fact": 340689091
+    },
+    {
+      "date": "2026-03-05",
+      "plan": 365134314,
+      "fact": 318770928
+    },
+    {
+      "date": "2026-03-12",
+      "plan": 396633994,
+      "fact": 354025994
+    },
+    {
+      "date": "2026-03-19",
+      "plan": 398274586,
+      "fact": 413688545
+    }
+  ],
+  "missing_reports": []
+}
