@@ -1,33 +1,38 @@
-# PRD: СтройКонтроль (StroyKontrol)
+# PRD: СтройКонтроль (v2)
 
 ## Product
-Mobile app for construction quality control, author supervision, and construction supervision. Provides transparency across all processes: documentation upload, planning solutions, deadlines tracking, photo/video defect capture, status tracking with responsible persons and deadlines.
+Комплексное мобильное приложение для строительства: контроль качества, авторский надзор, стройконтроль. Полная прозрачность процессов — от плановых работ до устранения замечаний, с AI-анализом дефектов и генерацией отчётов.
 
-## Users (7 Roles)
-- Строительный контроль (Construction Control)
-- Авторский надзор (Author Supervision)
-- Заказчик (Client)
-- Ген. подрядчик (General Contractor)
-- Субподрядчик (Subcontractor)
-- Прораб (Foreman)
-- Руководитель проекта (Project Manager)
+## Пользователи (7 ролей)
+Строительный контроль, Авторский надзор, Заказчик, Ген. подрядчик, Субподрядчик, Прораб, Руководитель проекта.
 
-## MVP Features
-- JWT auth (email/password, register with role)
-- Projects: create with cover image, list, detail with tabs (Обзор, Замечания, Документы, Команда)
-- Defects/Замечания: create with photos (camera/gallery), priority, deadline, assignee, status flow (Открыто → В работе → На проверке → Закрыто), history log
-- AI photo analysis (Claude Sonnet 4.5) for defect classification
-- AI report generation per project
-- Statistics dashboard (by status, priority, overdue)
-- Profile with role badge, logout
+## Разделы проекта (9 модулей)
+1. **Обзор** — метрики + AI-отчёт
+2. **Замечания** — фото/файлы, статусы, приоритеты, санкции, комментарии, история, ответственные
+3. **Отчёт по стройке** — ежедневные сводки: люди на объекте, техника (список), погода
+4. **Плановые работы** — по неделям/месяцам/годам, с датами и статусом
+5. **Выполненные работы** — с объёмами и фото
+6. **Спорные вопросы** — стороны, сумма, статус, решение
+7. **Поставки материала** — наименование, кол-во, поставщик, статус (ожидается/доставлено/отклонено/частично)
+8. **Исходные данные** — планы этажей (изображения) с тап-маркерами замечаний
+9. **Журналы** — общих работ / авторского надзора / строительного контроля
+
+## Замечания — детально
+- Фото (камера/галерея) + вложения (PDF/Word/Excel base64)
+- Санкции при неустранении (отдельное окно)
+- Кликабельный выбор ответственного (bottom-sheet со всеми пользователями)
+- Комментарии от любых участников
+- Дедлайн с индикатором просрочки
+- Полная история изменений (создание/статусы/санкции/ответственные)
+- AI-анализ фото (Claude Sonnet 4.5): тип, причины, рекомендации, приоритет
+
+## Демо-данные
+Endpoint POST /api/seed/demo создаёт 3 проекта (Птица, СкайСоулРезорт, Сантерра) с готовыми замечаниями, плановыми/выполненными работами, журналами, поставками, спором, ежедневным отчётом.
 
 ## Tech Stack
 - Backend: FastAPI + MongoDB (motor), JWT (pyjwt), bcrypt, emergentintegrations (Claude Sonnet 4.5)
-- Frontend: Expo Router (React Native), AsyncStorage, expo-image-picker, expo-image, expo-linear-gradient, Ionicons
-
-## Storage
-- Photos & docs stored as base64 in MongoDB
-- Tokens in AsyncStorage
+- Frontend: Expo Router, AsyncStorage, expo-image-picker, expo-document-picker, expo-image, Ionicons
+- Хранение: photos + вложения + планы этажей — base64 в MongoDB
 
 ## Business Enhancement
-Add per-role dashboards & premium tier ("Расширенная аналитика") for clients — differential pricing based on role would drive B2B upsell.
+Отдельная роль-специфичная аналитика — платный тариф "Расширенная аналитика" для клиентов и генподрядчиков (B2B SaaS upsell). Также возможность экспорта AI-отчётов в PDF.
