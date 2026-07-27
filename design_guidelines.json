@@ -1,0 +1,181 @@
+{
+  "app_name": "СтройКонтроль",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A highly structured, high-contrast, trustworthy mobile command center for construction site professionals, prioritizing information density and immediate status recognition.",
+  "color": {
+    "surface": "#F2F2F7",
+    "onSurface": "#1C1C1E",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#1C1C1E",
+    "surfaceTertiary": "#E5E5EA",
+    "onSurfaceTertiary": "#3A3A3C",
+    "surfaceInverse": "#2C2C2E",
+    "onSurfaceInverse": "#F2F2F7",
+    "brand": "#1C1C1E",
+    "brandPrimary": "#1C1C1E",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#3A3A3C",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#E5E5EA",
+    "onBrandTertiary": "#1C1C1E",
+    "success": "#34C759",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FF9500",
+    "onWarning": "#FFFFFF",
+    "error": "#FF3B30",
+    "onError": "#FFFFFF",
+    "info": "#8E8E93",
+    "onInfo": "#FFFFFF",
+    "border": "#E5E5EA",
+    "borderStrong": "#C7C7CC"
+  },
+  "typography": {
+    "displayFontFamily": "Geist",
+    "textFontFamily": "Geist",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous iOS-native vertical spacing. Use tight horizontal packing only for metadata rows. Avoid dense web-dashboard layouts; rely on progressive disclosure for heavy data.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 1,
+  "navigation": "bottom_tabs",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Bottom tab bar when scrolling content behind it",
+      "Sticky headers over scrolling lists",
+      "Floating Action Button (FAB) for 'Create Defect'",
+      "Bottom sheet headers"
+    ],
+    "dont's": [
+      "Body content cards",
+      "List rows",
+      "Form fields"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Login",
+      "purpose": "Secure authentication and specific role selection for the session.",
+      "states": {
+        "loading": "Centered spinner over the background image",
+        "empty": "N/A",
+        "error": "Standard alert or inline red text"
+      },
+      "layout": "Full screen background image (login_bg) with a heavy top-to-bottom gradient scrim (transparent to surfaceInverse). A clean, white bottom sheet containing the login form, phone/email input, and a Segmented Control or list for role selection (Заказчик, Ген. подрядчик, etc.). Primary CTA sticky at the bottom."
+    },
+    {
+      "name": "Dashboard",
+      "purpose": "High-level overview of construction progress, assigned projects, and critical statistics.",
+      "states": {
+        "loading": "Skeleton cards for summary metrics and project list",
+        "empty": "Illustration/Icon with 'Нет активных проектов' (No active projects)",
+        "error": "Retry button with 'Ошибка загрузки проектов'"
+      },
+      "layout": "Top section: 2-column grid of summary cards (Open defects, Overdue). Middle section: Horizontal scroll of urgent items. Bottom: Vertical list of assigned projects. Progressive disclosure: Tap a project to enter its hub."
+    },
+    {
+      "name": "ProjectDetail",
+      "purpose": "Hub for a specific project containing Overview, Defects, Documents, and Team tabs.",
+      "states": {
+        "loading": "Spinner in the main content area",
+        "empty": "Empty state specific to the active sub-tab",
+        "error": "Retry button"
+      },
+      "layout": "Sticky header with Project Title and a frosted glass Segmented Control (Overview, Defects, Docs, Team). The content below swaps based on selection. Ensure a persistent FAB for adding a new defect."
+    },
+    {
+      "name": "DefectsList",
+      "purpose": "Master list of all remarks with advanced filtering and quick status identification.",
+      "states": {
+        "loading": "Skeleton rows",
+        "empty": "Clipboard icon at 48pt with 'Нет замечаний' (No remarks)",
+        "error": "Retry button"
+      },
+      "layout": "Sticky top bar with Search and a horizontally scrolling row of filter chips (Status, Priority, Role). List items are compact cards: Title, ID, Date, Owner avatar (initials), and a prominent colored status chip. Tap to expand."
+    },
+    {
+      "name": "DefectDetail",
+      "purpose": "In-depth view of a remark, photo evidence, AI analysis, and resolution tracking.",
+      "states": {
+        "loading": "Spinner",
+        "empty": "N/A",
+        "error": "Retry button"
+      },
+      "layout": "Scrollable view. Top: Horizontal image gallery of defect photos. Highlighted AI Analysis section (Claude Sonnet 4.5) with a subtle tinted background (brandTertiary) and auto-generated remediation text. Below: Metadata rows (Deadlines, Priority, Assignee). Bottom: Action bar for status change (e.g., В работе -> На проверке)."
+    },
+    {
+      "name": "CreateDefect",
+      "purpose": "Quick capture modal for documenting a new issue.",
+      "states": {
+        "loading": "Submitting spinner in CTA",
+        "empty": "N/A",
+        "error": "Inline validation errors"
+      },
+      "layout": "Bottom Sheet or full-screen modal. Large camera placeholder block at top. 'Analyze with AI' button prominent next to description. Form fields: Description, Assignee, Fixation Date, Elimination Deadline. Sticky 'Submit' button at bottom."
+    }
+  ],
+  "images": {
+    "login_bg": {
+      "url": "https://images.unsplash.com/photo-1664662568348-24b1482b6354",
+      "alt": "Construction scaffolding background"
+    },
+    "profile_hero": {
+      "url": "https://images.unsplash.com/photo-1628158088791-89567a8e84ec",
+      "alt": "Construction engineering manager"
+    },
+    "document_placeholder": {
+      "url": "https://images.unsplash.com/photo-1588653560088-9f8c8f071451?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxhcmNoaXRlY3R1cmFsJTIwYmx1ZXByaW50JTIwcGxhbnMlMjBmbGF0bGF5fGVufDB8fHx8MTc4MzUzMDAxN3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "Architectural blueprints"
+    }
+  },
+  "haptics": {
+    "tab_press": "light",
+    "defect_status_change": "success",
+    "ai_analysis_trigger": "medium",
+    "submit_defect": "success",
+    "filter_toggle": "selection"
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the '1 iOS-Native Clean' personality. Use generous padding (lg/xl) and avoid web-like dense tables. Use progressive disclosure (cards that expand or navigate to details) instead of cramped grids.",
+    "All UI text must be in Russian. Example tab names: Проекты (Projects), Замечания (Defects), Статистика (Stats), Профиль (Profile).",
+    "For the 7 roles (Заказчик, Ген. подрядчик, etc.), use consistent color-coded or initial-based avatars. Display the user's role badge prominently on their profile and in defect assignment cards.",
+    "Implement traffic-light status chips for defects: Открыто (Red/Error), В работе (Amber/Warning), На проверке (Info/BrandTertiary), Закрыто (Green/Success).",
+    "Highlight the AI Claude Sonnet 4.5 defect analysis feature. It should have a prominent button in the Create Defect and Defect Detail screens, perhaps with a subtle sparkle icon or a distinct border to differentiate it from standard actions.",
+    "Implement sticky primary CTAs over scrolling content using glassmorphism backgrounds. Ensure bottom safe area is respected.",
+    "Images used as backgrounds (e.g., login_bg) MUST have a top-to-bottom linear gradient scrim (transparent to surfaceInverse) to guarantee text contrast. Text overlays go in the bottom 30-40%.",
+    "Ensure the camera capture / photo upload block is the most prominent element when creating a defect, as visual evidence is central to quality control."
+  ]
+}
