@@ -24,8 +24,6 @@ export default function CreateDefect() {
   const [deadline, setDeadline] = useState('');
   const [sanction, setSanction] = useState('');
   const [attachments, setAttachments] = useState<{ name: string; mime: string; base64: string }[]>([]);
-  const [aiAnalysis, setAiAnalysis] = useState<string | null>(null);
-  const [aiLoading, setAiLoading] = useState(false);
   const [users, setUsers] = useState<any[]>([]);
   const [assignee, setAssignee] = useState<string | null>(null);
   const [assigneeModal, setAssigneeModal] = useState(false);
@@ -47,7 +45,7 @@ export default function CreateDefect() {
   const pickFile = async () => {
     try {
       const r = await DocumentPicker.getDocumentAsync({
-        type: ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
+        type: ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'image/jpeg', 'image/png', 'image/jpg'],
         copyToCacheDirectory: true,
       });
       if (!r.canceled && r.assets?.[0]) {
@@ -60,24 +58,13 @@ export default function CreateDefect() {
     }
   };
 
-  const analyzeAI = async () => {
-    if (photos.length === 0) { setErr('Добавьте фото для AI-анализа'); return; }
-    try {
-      setAiLoading(true); setAiAnalysis(null); setErr(null);
-      const res = await api.post('/ai/analyze-defect', { photo_base64: photos[0], description });
-      setAiAnalysis(res.analysis);
-    } catch (e: any) { setErr('AI: ' + e.message); }
-    finally { setAiLoading(false); }
-  };
-
   const submit = async () => {
     setErr(null);
     if (!title || !description) { setErr('Заполните название и описание'); return; }
     try {
       setLoading(true);
-      const finalDesc = aiAnalysis ? `${description}\n\n— AI-анализ —\n${aiAnalysis}` : description;
       const d = await api.post('/defects', {
-        project_id, title, description: finalDesc, location, priority, photos,
+        project_id, title, description, location, priority, photos,
         assignee_id: assignee, deadline: deadline ? new Date(deadline).toISOString() : null,
         sanction, attachments,
       });
@@ -92,6 +79,7 @@ export default function CreateDefect() {
     if (mime.includes('pdf')) return { name: 'document-text', color: '#FF3B30' };
     if (mime.includes('word') || mime.includes('document')) return { name: 'document', color: '#0A84FF' };
     if (mime.includes('sheet') || mime.includes('excel')) return { name: 'grid', color: '#34C759' };
+    if (mime.includes('image') || mime.includes('jpeg') || mime.includes('jpg') || mime.includes('png')) return { name: 'image', color: '#AF52DE' };
     return { name: 'document-outline', color: COLORS.muted };
   };
 
@@ -131,17 +119,7 @@ export default function CreateDefect() {
             </ScrollView>
           )}
 
-          <Pressable testID="ai-analyze-button" disabled={photos.length === 0 || aiLoading} onPress={analyzeAI} style={[styles.aiBtn, (photos.length === 0 || aiLoading) && { opacity: 0.6 }]}>
-            {aiLoading ? <ActivityIndicator color="#fff" size="small" /> : <Ionicons name="sparkles" size={18} color="#fff" />}
-            <Text style={styles.aiBtnText}>Анализ AI (Claude Sonnet 4.5)</Text>
-          </Pressable>
-
-          {aiAnalysis ? (
-            <View style={styles.aiCard}>
-              <Text style={styles.aiCardTitle}>AI-анализ</Text>
-              <Text style={styles.aiCardBody}>{aiAnalysis}</Text>
-            </View>
-          ) : null}
+          <Pressable testID="ai-analyze-button-hidden" style={{ display: 'none' }}><Text>hidden</Text></Pressable>
 
           <Text style={styles.label}>Название</Text>
           <TextInput testID="defect-title-input" style={styles.input} value={title} onChangeText={setTitle} placeholder="Например: Трещина на стене" placeholderTextColor={COLORS.muted} />
@@ -192,7 +170,7 @@ export default function CreateDefect() {
             placeholderTextColor={COLORS.muted}
           />
 
-          <Text style={styles.label}>Вложения (PDF, Word, Excel)</Text>
+          <Text style={styles.label}>Вложения (JPG, PDF, Word, Excel)</Text>
           <Pressable testID="attach-file-button" onPress={pickFile} style={styles.fileBtn}>
             <Ionicons name="attach" size={20} color="#fff" />
             <Text style={{ color: '#fff', fontWeight: '700' }}>Прикрепить файл</Text>

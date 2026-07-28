@@ -39,11 +39,15 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="stats"
+        name="dashboard"
         options={{
-          title: 'Статистика',
-          tabBarIcon: ({ color, size }) => <Ionicons name="stats-chart-outline" size={size} color={color} />,
+          title: 'Дашборд',
+          tabBarIcon: ({ color, size }) => <Ionicons name="analytics-outline" size={size} color={color} />,
         }}
+      />
+      <Tabs.Screen
+        name="stats"
+        options={{ href: null }}
       />
       <Tabs.Screen
         name="profile"

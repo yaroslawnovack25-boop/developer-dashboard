@@ -2,11 +2,11 @@ import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, TextInput, Modal, KeyboardAvoidingView, Platform } from 'react-native';
 import { useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import * as ImagePicker from 'expo-image-picker';
-import { Image } from 'expo-image';
 
 import { ScreenShell } from '@/src/components/ScreenShell';
 import { COLORS, SPACING, RADIUS, FONT } from '@/src/constants/theme';
+import { MediaGrid, MediaPickerRow } from '@/src/components/MediaGrid';
+import { pickImages, takePhoto, pickVideo } from '@/src/utils/media';
 import { api } from '@/src/api/client';
 
 export default function Completed() {
@@ -16,24 +16,18 @@ export default function Completed() {
   const [modal, setModal] = useState(false);
   const [form, setForm] = useState({ title: '', description: '', volume: '' });
   const [photos, setPhotos] = useState<string[]>([]);
+  const [videos, setVideos] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
 
   const load = useCallback(async () => setItems(await api.get(`/completed-works?project_id=${id}`)), [id]);
   useFocusEffect(useCallback(() => { (async () => { setLoading(true); try { await load(); } catch {} setLoading(false); })(); }, [load]));
 
-  const pickPhoto = async () => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) return;
-    const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], base64: true, quality: 0.5 });
-    if (!r.canceled && r.assets?.[0]) setPhotos((p) => [...p, `data:image/jpeg;base64,${r.assets[0].base64}`]);
-  };
-
   const submit = async () => {
     if (!form.title) return;
     try {
       setSubmitting(true);
-      await api.post('/completed-works', { project_id: id, ...form, photos });
-      setModal(false); setForm({ title: '', description: '', volume: '' }); setPhotos([]);
+      await api.post('/completed-works', { project_id: id, ...form, photos, videos });
+      setModal(false); setForm({ title: '', description: '', volume: '' }); setPhotos([]); setVideos([]);
       await load();
     } finally { setSubmitting(false); }
   };
@@ -52,13 +46,11 @@ export default function Completed() {
               </View>
               {w.volume ? <Text style={styles.volume}>Объём: {w.volume}</Text> : null}
               {w.description ? <Text style={styles.desc}>{w.description}</Text> : null}
-              {w.photos?.length > 0 && (
-                <ScrollView horizontal contentContainerStyle={{ gap: 6, marginTop: 8 }}>
-                  {w.photos.map((p: string, i: number) => (
-                    <Image key={i} source={{ uri: p }} style={{ width: 80, height: 80, borderRadius: 8 }} contentFit="cover" />
-                  ))}
-                </ScrollView>
-              )}
+              {w.photos?.length > 0 || w.videos?.length > 0 ? (
+                <View style={{ marginTop: 8 }}>
+                  <MediaGrid photos={w.photos || []} videos={w.videos || []} testIDPrefix={`cw-${w.id}`} />
+                </View>
+              ) : null}
               <View style={styles.metaRow}>
                 <Text style={styles.meta}>{w.author_name}</Text>
                 <Text style={styles.meta}>{new Date(w.date).toLocaleDateString('ru-RU')}</Text>
@@ -82,15 +74,25 @@ export default function Completed() {
               <TextInput testID="completed-volume" style={styles.input} value={form.volume} onChangeText={(t) => setForm({ ...form, volume: t })} placeholderTextColor={COLORS.muted} />
               <Text style={styles.label}>Описание</Text>
               <TextInput style={[styles.input, { height: 80, textAlignVertical: 'top' }]} value={form.description} onChangeText={(t) => setForm({ ...form, description: t })} multiline placeholderTextColor={COLORS.muted} />
-              <Pressable testID="completed-add-photo" onPress={pickPhoto} style={styles.photoBtn}>
-                <Ionicons name="image-outline" size={18} color="#fff" />
-                <Text style={{ color: '#fff', fontWeight: '700' }}>Добавить фото ({photos.length})</Text>
-              </Pressable>
-              {photos.length > 0 && (
-                <ScrollView horizontal contentContainerStyle={{ gap: 6, marginTop: 8 }}>
-                  {photos.map((p, i) => <Image key={i} source={{ uri: p }} style={{ width: 70, height: 70, borderRadius: 8 }} contentFit="cover" />)}
-                </ScrollView>
+
+              <Text style={styles.label}>Фото и видео</Text>
+              <MediaPickerRow
+                testIDPrefix="completed"
+                onTakePhoto={async () => { const p = await takePhoto(); if (p) setPhotos((s) => [...s, p]); }}
+                onAddPhoto={async () => { const ps = await pickImages(); if (ps.length) setPhotos((s) => [...s, ...ps]); }}
+                onAddVideo={async () => { const v = await pickVideo(); if (v) setVideos((s) => [...s, v]); }}
+              />
+              {(photos.length > 0 || videos.length > 0) && (
+                <View style={{ marginTop: 8 }}>
+                  <MediaGrid
+                    photos={photos} videos={videos}
+                    onRemovePhoto={(i) => setPhotos((arr) => arr.filter((_, x) => x !== i))}
+                    onRemoveVideo={(i) => setVideos((arr) => arr.filter((_, x) => x !== i))}
+                    testIDPrefix="completed-new"
+                  />
+                </View>
               )}
+
               <Pressable testID="completed-submit" disabled={submitting} onPress={submit} style={[styles.primaryBtn, submitting && { opacity: 0.7 }]}>
                 {submitting ? <ActivityIndicator color="#fff" /> : <Text style={{ color: '#fff', fontWeight: '700', fontSize: FONT.lg }}>Сохранить</Text>}
               </Pressable>

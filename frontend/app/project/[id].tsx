@@ -9,6 +9,7 @@ import { Image } from 'expo-image';
 
 import { COLORS, SPACING, RADIUS, FONT } from '@/src/constants/theme';
 import { MODULES } from '@/src/constants/modules';
+import { PROJECT_IMAGES, PROJECT_ACCENT, SKY_BRAND } from '@/src/constants/workers';
 import { api } from '@/src/api/client';
 
 export default function ProjectDetail() {
@@ -16,8 +17,6 @@ export default function ProjectDetail() {
   const [p, setP] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [aiReport, setAiReport] = useState<string | null>(null);
-  const [aiLoading, setAiLoading] = useState(false);
 
   const load = useCallback(async () => {
     try { setP(await api.get(`/projects/${id}`)); } catch (e) { console.log(e); }
@@ -27,24 +26,18 @@ export default function ProjectDetail() {
     (async () => { setLoading(true); await load(); setLoading(false); })();
   }, [load]));
 
-  const generateReport = async () => {
-    try {
-      setAiLoading(true); setAiReport(null);
-      const r = await api.post('/ai/generate-report', { project_id: id });
-      setAiReport(r.report);
-    } catch (e: any) { setAiReport('Ошибка: ' + e.message); }
-    finally { setAiLoading(false); }
-  };
-
   if (loading || !p) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.surface }} edges={['top']}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-          <ActivityIndicator color={COLORS.brand} />
+          <ActivityIndicator color={SKY_BRAND} />
         </View>
       </SafeAreaView>
     );
   }
+
+  const accent = PROJECT_ACCENT[p.name] || SKY_BRAND;
+  const coverUri = p.cover_image || PROJECT_IMAGES[p.name];
 
   const goto = (key: string) => {
     if (key === 'defects') router.push(`/project/${id}/defects`);
@@ -53,7 +46,7 @@ export default function ProjectDetail() {
     else if (key === 'completed') router.push(`/project/${id}/completed`);
     else if (key === 'disputes') router.push(`/project/${id}/disputes`);
     else if (key === 'materials') router.push(`/project/${id}/materials`);
-    else if (key === 'plans') router.push(`/project/${id}/plans`);
+    else if (key === 'gpr') router.push(`/project/${id}/gpr`);
     else if (key === 'journals') router.push(`/project/${id}/journals`);
   };
 
@@ -63,14 +56,15 @@ export default function ProjectDetail() {
     completed: p.completed_count ?? 0,
     disputes: p.disputes_count ?? 0,
     materials: p.materials_count ?? 0,
-    plans: (p.floor_plans?.length) ?? 0,
+    gpr: p.gpr_count ?? 0,
+    journals: p.journals_count ?? 0,
   };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.surface }} edges={['top']}>
-      <View style={styles.header}>
+      <View style={[styles.header, { backgroundColor: accent }]}>
         <Pressable onPress={() => router.back()} style={styles.backBtn} testID="project-back">
-          <Ionicons name="chevron-back" size={24} color={COLORS.onSurface} />
+          <Ionicons name="chevron-back" size={24} color="#fff" />
         </Pressable>
         <View style={{ flex: 1 }}>
           <Text style={styles.headerTitle} numberOfLines={1}>{p.name}</Text>
@@ -82,8 +76,8 @@ export default function ProjectDetail() {
         contentContainerStyle={{ padding: SPACING.lg, paddingBottom: SPACING.xxxl }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} />}
       >
-        {p.cover_image && (
-          <Image source={{ uri: p.cover_image }} style={styles.cover} contentFit="cover" />
+        {coverUri && (
+          <Image source={{ uri: coverUri }} style={styles.cover} contentFit="cover" />
         )}
 
         <View style={styles.metricsRow}>
@@ -103,8 +97,24 @@ export default function ProjectDetail() {
 
         {p.description ? (
           <View style={styles.card}>
-            <Text style={styles.sectionSmall}>Описание</Text>
+            <Text style={styles.sectionSmall}>О проекте</Text>
             <Text style={styles.desc}>{p.description}</Text>
+            {(p.start_date || p.end_date) && (
+              <View style={styles.datesRow}>
+                {p.start_date && (
+                  <View style={styles.dateBlock}>
+                    <Text style={styles.dateLabel}>Начало</Text>
+                    <Text style={styles.dateVal}>{new Date(p.start_date).toLocaleDateString('ru-RU')}</Text>
+                  </View>
+                )}
+                {p.end_date && (
+                  <View style={styles.dateBlock}>
+                    <Text style={styles.dateLabel}>Сдача</Text>
+                    <Text style={styles.dateVal}>{new Date(p.end_date).toLocaleDateString('ru-RU')}</Text>
+                  </View>
+                )}
+              </View>
+            )}
           </View>
         ) : null}
 
@@ -130,24 +140,6 @@ export default function ProjectDetail() {
             </Pressable>
           ))}
         </View>
-
-        <View style={styles.card}>
-          <View style={styles.aiHead}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.sectionSmall}>AI-отчёт по проекту</Text>
-              <Text style={{ color: COLORS.muted, fontSize: FONT.sm, marginTop: 2 }}>Claude Sonnet 4.5</Text>
-            </View>
-            <Pressable testID="ai-generate-report" onPress={generateReport} style={styles.aiBtn} disabled={aiLoading}>
-              {aiLoading ? <ActivityIndicator color="#fff" size="small" /> : (
-                <>
-                  <Ionicons name="sparkles" size={16} color="#fff" />
-                  <Text style={styles.aiBtnText}>Сформировать</Text>
-                </>
-              )}
-            </Pressable>
-          </View>
-          {aiReport ? <Text style={styles.aiReport}>{aiReport}</Text> : null}
-        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -157,11 +149,10 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row', alignItems: 'center', gap: SPACING.sm,
     paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm,
-    backgroundColor: COLORS.surfaceSecondary, borderBottomWidth: 1, borderBottomColor: COLORS.border,
   },
   backBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  headerTitle: { fontSize: FONT.lg, fontWeight: '700', color: COLORS.onSurface },
-  headerSub: { fontSize: FONT.sm, color: COLORS.muted },
+  headerTitle: { fontSize: FONT.lg, fontWeight: '700', color: '#fff' },
+  headerSub: { fontSize: FONT.sm, color: 'rgba(255,255,255,0.8)' },
   cover: { width: '100%', height: 180, borderRadius: RADIUS.lg, marginBottom: SPACING.md },
   metricsRow: { flexDirection: 'row', gap: SPACING.sm, marginBottom: SPACING.md },
   metric: { flex: 1, backgroundColor: COLORS.surfaceSecondary, borderRadius: RADIUS.md, padding: SPACING.md,
@@ -172,6 +163,10 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: COLORS.border, marginBottom: SPACING.md },
   sectionSmall: { fontSize: FONT.sm, fontWeight: '700', color: COLORS.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
   desc: { fontSize: FONT.base, color: COLORS.onSurfaceTertiary, marginTop: 6, lineHeight: 20 },
+  datesRow: { flexDirection: 'row', gap: SPACING.md, marginTop: SPACING.md, paddingTop: SPACING.md, borderTopWidth: 1, borderTopColor: COLORS.border },
+  dateBlock: { flex: 1 },
+  dateLabel: { fontSize: FONT.sm, color: COLORS.muted },
+  dateVal: { fontSize: FONT.base, color: COLORS.onSurface, fontWeight: '700', marginTop: 2 },
   sectionTitle: { fontSize: FONT.lg, fontWeight: '700', color: COLORS.onSurface, marginTop: SPACING.md, marginBottom: SPACING.sm },
   grid: { gap: SPACING.sm, marginBottom: SPACING.md },
   modCard: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, padding: SPACING.md,
@@ -180,9 +175,4 @@ const styles = StyleSheet.create({
   modIcon: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   modTitle: { fontSize: FONT.base, fontWeight: '700', color: COLORS.onSurface },
   modCount: { fontSize: FONT.sm, color: COLORS.muted, marginTop: 2 },
-  aiHead: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
-  aiBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: COLORS.brand,
-    paddingHorizontal: SPACING.md, paddingVertical: 10, borderRadius: RADIUS.pill },
-  aiBtnText: { color: '#fff', fontWeight: '700', fontSize: FONT.sm },
-  aiReport: { fontSize: FONT.base, color: COLORS.onSurface, marginTop: SPACING.md, lineHeight: 22 },
 });

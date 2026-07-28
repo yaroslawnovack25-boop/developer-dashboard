@@ -54,6 +54,18 @@ def auth_headers(token):
     return {"Authorization": f"Bearer {token}"}
 
 
+@pytest.fixture(scope="module")
+def project_id_fixture(auth_headers):
+    """Create a project for tests that need one (xdist-safe)."""
+    r = requests.post(f"{API}/projects", headers=auth_headers, json={
+        "name": "TEST_Fx_" + uuid.uuid4().hex[:6], "address": "TEST addr"
+    }, timeout=15)
+    assert r.status_code == 200, r.text
+    pid = r.json()["id"]
+    yield pid
+    requests.delete(f"{API}/projects/{pid}", headers=auth_headers, timeout=15)
+
+
 # ---- Auth ----
 class TestAuth:
     def test_root(self):
@@ -133,9 +145,8 @@ class TestProjects:
 
 # ---- Defects ----
 class TestDefects:
-    def test_create_defect(self, auth_headers):
-        pid = getattr(pytest, "PROJECT_ID", None)
-        assert pid
+    def test_create_defect(self, auth_headers, project_id_fixture):
+        pid = project_id_fixture
         r = requests.post(f"{API}/defects", headers=auth_headers, json={
             "project_id": pid, "title": "TEST_Defect",
             "description": "Crack in wall", "location": "Level 1",
@@ -148,8 +159,13 @@ class TestDefects:
         assert len(d["history"]) == 1
         pytest.DEFECT_ID = d["id"]
 
-    def test_list_defects_filters(self, auth_headers):
-        pid = getattr(pytest, "PROJECT_ID", None)
+    def test_list_defects_filters(self, auth_headers, project_id_fixture):
+        pid = project_id_fixture
+        # Ensure at least one high/open defect exists in this project
+        requests.post(f"{API}/defects", headers=auth_headers, json={
+            "project_id": pid, "title": "TEST_D2", "description": "d",
+            "priority": "high",
+        }, timeout=15)
         r = requests.get(f"{API}/defects", headers=auth_headers,
                          params={"project_id": pid, "status_filter": "open", "priority": "high"}, timeout=15)
         assert r.status_code == 200
@@ -157,8 +173,14 @@ class TestDefects:
         assert len(items) >= 1
         assert all(x["project_id"] == pid and x["status"] == "open" and x["priority"] == "high" for x in items)
 
-    def test_patch_defect_status(self, auth_headers):
-        did = getattr(pytest, "DEFECT_ID", None)
+    def test_patch_defect_status(self, auth_headers, project_id_fixture):
+        pid = project_id_fixture
+        rc = requests.post(f"{API}/defects", headers=auth_headers, json={
+            "project_id": pid, "title": "TEST_D3", "description": "d",
+            "priority": "high",
+        }, timeout=15)
+        assert rc.status_code == 200
+        did = rc.json()["id"]
         r = requests.patch(f"{API}/defects/{did}", headers=auth_headers, json={"status": "in_progress"}, timeout=15)
         assert r.status_code == 200
         d = r.json()
@@ -179,20 +201,16 @@ class TestStats:
         assert "overdue" in s and "projects_count" in s
 
 
-# ---- AI ----
+# ---- AI (now disabled — must return 410) ----
 class TestAI:
-    def test_ai_analyze_defect(self, auth_headers):
+    def test_ai_analyze_defect_disabled(self, auth_headers):
         r = requests.post(f"{API}/ai/analyze-defect", headers=auth_headers,
                           json={"photo_base64": _make_real_jpeg_b64(),
-                                "description": "Проанализируй фото."}, timeout=90)
-        assert r.status_code == 200, r.text
-        assert isinstance(r.json().get("analysis"), str)
-        assert len(r.json()["analysis"]) > 20
+                                "description": "Проанализируй фото."}, timeout=30)
+        assert r.status_code == 410, r.text
 
-    def test_ai_generate_report(self, auth_headers):
+    def test_ai_generate_report_disabled(self, auth_headers):
         pid = getattr(pytest, "PROJECT_ID", None)
         r = requests.post(f"{API}/ai/generate-report", headers=auth_headers,
-                          json={"project_id": pid}, timeout=90)
-        assert r.status_code == 200, r.text
-        assert isinstance(r.json().get("report"), str)
-        assert len(r.json()["report"]) > 20
+                          json={"project_id": pid}, timeout=30)
+        assert r.status_code == 410, r.text

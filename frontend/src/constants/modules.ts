@@ -8,7 +8,7 @@ export const MODULES = [
   { key: 'completed', label: 'Выполненные работы', icon: 'checkmark-done-outline', color: '#30D158' },
   { key: 'disputes', label: 'Спорные вопросы', icon: 'chatbubbles-outline', color: '#AF52DE' },
   { key: 'materials', label: 'Поставки материала', icon: 'cube-outline', color: '#5856D6' },
-  { key: 'plans', label: 'Исходные данные', icon: 'layers-outline', color: '#00C7BE' },
+  { key: 'gpr', label: 'ГПР', icon: 'stats-chart-outline', color: '#00C7BE' },
   { key: 'journals', label: 'Журналы', icon: 'book-outline', color: '#8E8E93' },
 ] as const;
 
@@ -19,6 +19,7 @@ export const JOURNAL_TYPES = [
 ];
 
 export const PLAN_PERIODS = [
+  { value: 'day', label: 'День' },
   { value: 'week', label: 'Неделя' },
   { value: 'month', label: 'Месяц' },
   { value: 'year', label: 'Год' },

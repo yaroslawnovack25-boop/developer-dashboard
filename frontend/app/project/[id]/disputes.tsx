@@ -6,6 +6,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { ScreenShell } from '@/src/components/ScreenShell';
 import { COLORS, SPACING, RADIUS, FONT } from '@/src/constants/theme';
 import { DISPUTE_STATUSES } from '@/src/constants/modules';
+import { MediaGrid, MediaPickerRow } from '@/src/components/MediaGrid';
+import { pickImages, takePhoto, pickVideo } from '@/src/utils/media';
 import { api } from '@/src/api/client';
 
 export default function Disputes() {
@@ -13,10 +15,14 @@ export default function Disputes() {
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState(false);
-  const [form, setForm] = useState({ title: '', description: '', parties: '', amount: '' });
+  const [form, setForm] = useState({ title: '', description: '', parties: '', amount: '', beneficiary_decision: '' });
+  const [photos, setPhotos] = useState<string[]>([]);
+  const [videos, setVideos] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [resolveFor, setResolveFor] = useState<any | null>(null);
   const [resolveText, setResolveText] = useState('');
+  const [benefFor, setBenefFor] = useState<any | null>(null);
+  const [benefText, setBenefText] = useState('');
 
   const load = useCallback(async () => setItems(await api.get(`/disputes?project_id=${id}`)), [id]);
   useFocusEffect(useCallback(() => { (async () => { setLoading(true); try { await load(); } catch {} setLoading(false); })(); }, [load]));
@@ -25,10 +31,25 @@ export default function Disputes() {
     if (!form.title || !form.description) return;
     try {
       setSubmitting(true);
-      await api.post('/disputes', { project_id: id, ...form });
-      setModal(false); setForm({ title: '', description: '', parties: '', amount: '' });
+      await api.post('/disputes', { project_id: id, ...form, photos, videos });
+      setModal(false); setForm({ title: '', description: '', parties: '', amount: '', beneficiary_decision: '' });
+      setPhotos([]); setVideos([]);
       await load();
     } finally { setSubmitting(false); }
+  };
+
+  const removeMedia = async (d: any, kind: 'photo' | 'video', index: number) => {
+    const arr = [...(kind === 'photo' ? (d.photos || []) : (d.videos || []))];
+    arr.splice(index, 1);
+    await api.patch(`/disputes/${d.id}`, kind === 'photo' ? { photos: arr } : { videos: arr });
+    await load();
+  };
+
+  const saveBeneficiary = async () => {
+    if (!benefFor) return;
+    await api.patch(`/disputes/${benefFor.id}`, { beneficiary_decision: benefText });
+    setBenefFor(null); setBenefText('');
+    await load();
   };
 
   const changeStatus = async (did: string, status: string) => {
@@ -66,6 +87,31 @@ export default function Disputes() {
                     <Text style={styles.resolveBody}>{d.resolution}</Text>
                   </View>
                 ) : null}
+                <Pressable
+                  testID={`beneficiary-${d.id}`}
+                  onPress={() => { setBenefFor(d); setBenefText(d.beneficiary_decision || ''); }}
+                  style={styles.benefBox}
+                >
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    <Ionicons name="ribbon-outline" size={16} color="#AF52DE" />
+                    <Text style={styles.benefTitle}>Решение на Бенифициаре</Text>
+                    <Ionicons name="pencil" size={12} color="#AF52DE" />
+                  </View>
+                  <Text style={styles.benefBody}>
+                    {d.beneficiary_decision || 'Нажмите, чтобы указать позицию бенифициара'}
+                  </Text>
+                </Pressable>
+                {(d.photos?.length > 0 || d.videos?.length > 0) && (
+                  <View style={{ marginTop: 8 }}>
+                    <Text style={styles.mediaLabel}>Фото / видео</Text>
+                    <MediaGrid
+                      photos={d.photos || []} videos={d.videos || []}
+                      onRemovePhoto={(i) => removeMedia(d, 'photo', i)}
+                      onRemoveVideo={(i) => removeMedia(d, 'video', i)}
+                      testIDPrefix={`dispute-${d.id}`}
+                    />
+                  </View>
+                )}
                 <View style={styles.actions}>
                   {DISPUTE_STATUSES.map((s) => (
                     <Pressable
@@ -100,6 +146,27 @@ export default function Disputes() {
               <TextInput testID="dispute-parties" style={styles.input} value={form.parties} onChangeText={(t) => setForm({ ...form, parties: t })} placeholder="Заказчик vs Ген.подрядчик" placeholderTextColor={COLORS.muted} />
               <Text style={styles.label}>Сумма (если есть)</Text>
               <TextInput testID="dispute-amount" style={styles.input} value={form.amount} onChangeText={(t) => setForm({ ...form, amount: t })} placeholder="150 000 руб." placeholderTextColor={COLORS.muted} />
+              <Text style={styles.label}>Решение на Бенифициаре</Text>
+              <TextInput testID="dispute-beneficiary" style={[styles.input, { height: 80, textAlignVertical: 'top' }]} value={form.beneficiary_decision} onChangeText={(t) => setForm({ ...form, beneficiary_decision: t })} multiline placeholder="Позиция и решение бенифициара" placeholderTextColor={COLORS.muted} />
+
+              <Text style={styles.label}>Фото / видео материалы</Text>
+              <MediaPickerRow
+                testIDPrefix="dispute"
+                onTakePhoto={async () => { const p = await takePhoto(); if (p) setPhotos((s) => [...s, p]); }}
+                onAddPhoto={async () => { const ps = await pickImages(); if (ps.length) setPhotos((s) => [...s, ...ps]); }}
+                onAddVideo={async () => { const v = await pickVideo(); if (v) setVideos((s) => [...s, v]); }}
+              />
+              {(photos.length > 0 || videos.length > 0) && (
+                <View style={{ marginTop: 8 }}>
+                  <MediaGrid
+                    photos={photos} videos={videos}
+                    onRemovePhoto={(i) => setPhotos((arr) => arr.filter((_, x) => x !== i))}
+                    onRemoveVideo={(i) => setVideos((arr) => arr.filter((_, x) => x !== i))}
+                    testIDPrefix="dispute-new"
+                  />
+                </View>
+              )}
+
               <Pressable testID="dispute-submit" disabled={submitting} onPress={submit} style={[styles.primaryBtn, submitting && { opacity: 0.7 }]}>
                 {submitting ? <ActivityIndicator color="#fff" /> : <Text style={{ color: '#fff', fontWeight: '700', fontSize: FONT.lg }}>Открыть спор</Text>}
               </Pressable>
@@ -122,6 +189,20 @@ export default function Disputes() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
+      <Modal visible={!!benefFor} animationType="slide" transparent onRequestClose={() => setBenefFor(null)}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.modalBg}>
+          <View style={styles.modalCard}>
+            <View style={styles.modalHead}>
+              <Text style={styles.modalTitle}>Решение на Бенифициаре</Text>
+              <Pressable onPress={() => setBenefFor(null)} testID="close-beneficiary-modal"><Ionicons name="close" size={24} color={COLORS.onSurface} /></Pressable>
+            </View>
+            <TextInput testID="beneficiary-textarea" style={[styles.input, { height: 200, textAlignVertical: 'top' }]} value={benefText} onChangeText={setBenefText} multiline placeholder="Позиция и решение бенифициара..." placeholderTextColor={COLORS.muted} />
+            <Pressable testID="beneficiary-save" onPress={saveBeneficiary} style={styles.primaryBtn}>
+              <Text style={{ color: '#fff', fontWeight: '700', fontSize: FONT.lg }}>Сохранить</Text>
+            </Pressable>
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
     </ScreenShell>
   );
 }
@@ -138,6 +219,10 @@ const styles = StyleSheet.create({
   resolveBox: { backgroundColor: COLORS.success + '18', padding: SPACING.sm, borderRadius: RADIUS.sm, marginTop: SPACING.sm },
   resolveTitle: { fontSize: FONT.sm, fontWeight: '700', color: COLORS.success },
   resolveBody: { fontSize: FONT.sm, color: COLORS.onSurface, marginTop: 2 },
+  benefBox: { backgroundColor: '#AF52DE18', padding: SPACING.sm, borderRadius: RADIUS.sm, marginTop: SPACING.sm, borderWidth: 1, borderColor: '#AF52DE55' },
+  benefTitle: { fontSize: FONT.sm, fontWeight: '700', color: '#AF52DE', flex: 1 },
+  benefBody: { fontSize: FONT.sm, color: COLORS.onSurface, marginTop: 4 },
+  mediaLabel: { fontSize: FONT.sm, fontWeight: '700', color: COLORS.muted, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 },
   actions: { flexDirection: 'row', gap: 6, marginTop: SPACING.sm, flexWrap: 'wrap' },
   actBtn: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: RADIUS.pill, borderWidth: 1.5 },
   modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },

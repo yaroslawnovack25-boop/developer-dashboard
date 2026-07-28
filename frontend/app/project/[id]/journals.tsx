@@ -7,6 +7,8 @@ import { ScreenShell } from '@/src/components/ScreenShell';
 import { RoleBadge } from '@/src/components/Chips';
 import { COLORS, SPACING, RADIUS, FONT } from '@/src/constants/theme';
 import { JOURNAL_TYPES } from '@/src/constants/modules';
+import { MediaGrid, MediaPickerRow } from '@/src/components/MediaGrid';
+import { pickImages, takePhoto, pickVideo } from '@/src/utils/media';
 import { api } from '@/src/api/client';
 
 export default function Journals() {
@@ -16,6 +18,9 @@ export default function Journals() {
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState(false);
   const [form, setForm] = useState({ title: '', body: '' });
+  const [photos, setPhotos] = useState<string[]>([]);
+  const [videos, setVideos] = useState<string[]>([]);
+  const [scans, setScans] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
 
   const load = useCallback(async () => setItems(await api.get(`/journals?project_id=${id}&journal_type=${type}`)), [id, type]);
@@ -25,8 +30,9 @@ export default function Journals() {
     if (!form.title || !form.body) return;
     try {
       setSubmitting(true);
-      await api.post('/journals', { project_id: id, journal_type: type, title: form.title, body: form.body });
+      await api.post('/journals', { project_id: id, journal_type: type, title: form.title, body: form.body, photos, videos, scan_photos: scans });
       setModal(false); setForm({ title: '', body: '' });
+      setPhotos([]); setVideos([]); setScans([]);
       await load();
     } finally { setSubmitting(false); }
   };
@@ -62,6 +68,18 @@ export default function Journals() {
               </View>
               <Text style={styles.title}>{j.title}</Text>
               <Text style={styles.body}>{j.body}</Text>
+              {(j.photos?.length > 0 || j.videos?.length > 0) && (
+                <View style={{ marginTop: SPACING.sm }}>
+                  <Text style={styles.subLabel}>Фото и видео</Text>
+                  <MediaGrid photos={j.photos || []} videos={j.videos || []} testIDPrefix={`journal-media-${j.id}`} />
+                </View>
+              )}
+              {(j.scan_photos?.length || 0) > 0 && (
+                <View style={{ marginTop: SPACING.sm }}>
+                  <Text style={styles.subLabel}>Сканы записей журнала</Text>
+                  <MediaGrid photos={j.scan_photos} testIDPrefix={`journal-scans-${j.id}`} />
+                </View>
+              )}
             </View>
           ))}
         </ScrollView>
@@ -78,7 +96,38 @@ export default function Journals() {
             <Text style={styles.label}>Заголовок</Text>
             <TextInput testID="journal-title" style={styles.input} value={form.title} onChangeText={(t) => setForm({ ...form, title: t })} placeholderTextColor={COLORS.muted} />
             <Text style={styles.label}>Содержание</Text>
-            <TextInput testID="journal-body" style={[styles.input, { height: 160, textAlignVertical: 'top' }]} value={form.body} onChangeText={(t) => setForm({ ...form, body: t })} multiline placeholderTextColor={COLORS.muted} />
+            <TextInput testID="journal-body" style={[styles.input, { height: 140, textAlignVertical: 'top' }]} value={form.body} onChangeText={(t) => setForm({ ...form, body: t })} multiline placeholderTextColor={COLORS.muted} />
+
+            <Text style={styles.label}>Фото / видео замечаний</Text>
+            <MediaPickerRow
+              testIDPrefix="journal"
+              onTakePhoto={async () => { const p = await takePhoto(); if (p) setPhotos((s) => [...s, p]); }}
+              onAddPhoto={async () => { const ps = await pickImages(); if (ps.length) setPhotos((s) => [...s, ...ps]); }}
+              onAddVideo={async () => { const v = await pickVideo(); if (v) setVideos((s) => [...s, v]); }}
+            />
+            {(photos.length > 0 || videos.length > 0) && (
+              <View style={{ marginTop: 8 }}>
+                <MediaGrid photos={photos} videos={videos}
+                  onRemovePhoto={(i) => setPhotos((arr) => arr.filter((_, x) => x !== i))}
+                  onRemoveVideo={(i) => setVideos((arr) => arr.filter((_, x) => x !== i))}
+                  testIDPrefix="journal-new" />
+              </View>
+            )}
+
+            <Text style={styles.label}>Сканы записей журнала</Text>
+            <MediaPickerRow
+              testIDPrefix="journal-scan"
+              onTakePhoto={async () => { const p = await takePhoto(); if (p) setScans((s) => [...s, p]); }}
+              onAddPhoto={async () => { const ps = await pickImages(); if (ps.length) setScans((s) => [...s, ...ps]); }}
+            />
+            {scans.length > 0 && (
+              <View style={{ marginTop: 8 }}>
+                <MediaGrid photos={scans}
+                  onRemovePhoto={(i) => setScans((arr) => arr.filter((_, x) => x !== i))}
+                  testIDPrefix="journal-scan-new" />
+              </View>
+            )}
+
             <Pressable testID="journal-submit" disabled={submitting} onPress={submit} style={[styles.primaryBtn, submitting && { opacity: 0.7 }]}>
               {submitting ? <ActivityIndicator color="#fff" /> : <Text style={{ color: '#fff', fontWeight: '700', fontSize: FONT.lg }}>Сохранить</Text>}
             </Pressable>
@@ -101,6 +150,7 @@ const styles = StyleSheet.create({
   dateText: { fontSize: FONT.sm, color: COLORS.muted },
   title: { fontSize: FONT.lg, fontWeight: '700', color: COLORS.onSurface, marginTop: 4 },
   body: { fontSize: FONT.base, color: COLORS.onSurfaceTertiary, marginTop: 4, lineHeight: 20 },
+  subLabel: { fontSize: FONT.sm, fontWeight: '700', color: COLORS.muted, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 },
   modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
   modalCard: { backgroundColor: COLORS.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: SPACING.lg, maxHeight: '90%' },
   modalHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: SPACING.md },

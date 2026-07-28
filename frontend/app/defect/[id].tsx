@@ -97,6 +97,7 @@ export default function DefectDetail() {
     if (mime?.includes('pdf')) return { name: 'document-text', color: '#FF3B30' };
     if (mime?.includes('word') || mime?.includes('document')) return { name: 'document', color: '#0A84FF' };
     if (mime?.includes('sheet') || mime?.includes('excel')) return { name: 'grid', color: '#34C759' };
+    if (mime?.includes('image') || mime?.includes('jpeg') || mime?.includes('jpg') || mime?.includes('png')) return { name: 'image', color: '#AF52DE' };
     return { name: 'document-outline', color: COLORS.muted };
   };
 

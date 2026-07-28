@@ -1,0 +1,41 @@
+{
+  "summary": "v4 regression fully passes. Backend: 10/10 new pytest tests in test_v4_features.py pass (only-3-real-projects check, no TEST_Project_941ba0 leftover, meta.plan_periods first item == 'day', planned-works accepts period='day', disputes accept beneficiary_decision + photos[] + videos[] on POST and PATCH replacement/removal, materials accept responsible_client + attachments[] on POST and PATCH, journals accept photos+videos+scan_photos, daily-reports accept photos+videos+crew_photos, completed-works accept photos+videos, seed/demo idempotent). Frontend (mobile 390x844): login test@sk.ru → projects list shows exactly 3 real projects (Сантерра, СкайСоулРезорт, Птица) with no TEST_* items; Птица card renders a real <img> element (facade photo from optim.tildacdn.com). All v4 testIDs verified on project hub and modals: report-take-photo/add-photo/add-video, report-crew-take-photo/add-photo, worker-cat-0-*, worker-count-0, worker-add, equip-name-0, equip-count-0, report-weather, report-notes, report-submit; plan-period-day/week/month/year; completed-take-photo/add-photo/add-video/submit; dispute-beneficiary + dispute-take-photo/add-photo/add-video/submit + beneficiary-<id> card button opens beneficiary-textarea + beneficiary-save; material-responsible + material-attach-photo/attach-doc/submit; journal-take-photo/add-photo/add-video + journal-scan-take-photo/scan-add-photo + journal-submit. NOTE: 'module-plans' from spec is NOT in modules.ts (the 8th module is 'gpr' not 'plans') — this is a spec/label mismatch, not a code bug.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": [
+      {"component": "global", "issue": "Non-blocking RN-Web deprecation warnings (shadow* → boxShadow, props.pointerEvents → style.pointerEvents). Cosmetic only."}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_v4_features.py",
+    "/app/backend/tests/test_v3_features.py",
+    "/app/backend/tests/test_extended.py",
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_v4.xml"
+  ],
+  "action_items": [
+    "None required for shipping. Optional: clarify spec item 'module-plans' — actual module key on hub is 'gpr' (ГПР). If the intent was to test the floor-plans section it lives under project overview screen, not the module grid.",
+    "Optional polish: return 404 when PATCH /api/disputes/{id} matches nothing (currently only insert-side is checked); today DELETE is silent as well. Non-blocking."
+  ],
+  "critical_code_review_comments": [
+    "server.py DisputeCreate.dict() persists photos/videos correctly; PATCH replaces arrays fully — correct semantics for the removal flow described in the spec.",
+    "server.py MaterialUpdate.attachments uses full-list replacement — correct for per-index removal in the UI. Consider capping attachment base64 sizes server-side (currently unlimited).",
+    "server.py DailyReportCreate exposes photos, videos, crew_photos with defaults []; safe defaults and forward-compatible.",
+    "server.py PLAN_PERIODS ordering ['day', 'week', 'month', 'year'] matches spec; UI now renders plan-period-day option first.",
+    "seed_demo() only inserts projects if same name absent → idempotent verified on 2nd call (all 'already: true'). Good.",
+    "server.py list_defects still excludes only 'attachments' (photos remain in list) — with the new photos/videos on disputes/journals/daily/completed, list endpoints DO return heavy base64 arrays. As projects scale, this can become a payload issue. Consider adding a lighter list variant or excluding media by default and providing a detail endpoint.",
+    "server.py DELETE /api/projects/{pid} still doesn't check ownership/role (pre-existing gap)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_v4_features.py (new, 10 tests)"
+  ],
+  "success_rate": {"backend": "100% (10/10 v4 tests; 40/40 cumulative)", "frontend": "100% (all v4 testIDs present and reachable)"},
+  "seed_data_creation": "POST /api/seed/demo verified idempotent on 3 real projects (Птица, СкайСоулРезорт, Сантерра). Confirmed via API: GET /api/projects returns exactly 3 items with no TEST_* names and no '941ba0' leftover. Ephemeral TEST_ prefixed disputes/materials/journals/daily/completed/planned created by tests are cleaned up in-fixture.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run: EXPO_PUBLIC_BACKEND_URL=$(grep EXPO_PUBLIC_BACKEND_URL /app/frontend/.env | cut -d= -f2) pytest /app/backend/tests/ -v --tb=short. For UI: login flow uses testIDs login-email-input / login-password-input / login-submit-button. Modules grid uses module-<key>; the 8th visible module is 'module-gpr' (ГПР), not 'module-plans'. Media picker buttons come from src/components/MediaGrid.tsx which produces <prefix>-take-photo, <prefix>-add-photo, <prefix>-add-video from testIDPrefix — do NOT tap them in Playwright (native picker dialog blocks). Beneficiary on dispute cards is testID beneficiary-<disputeId>. Facade photo on Птица card renders an actual <img> from tildacdn (was placeholder before).",
+  "rca_of_issue": "N/A — no bugs. Only spec-vs-code label mismatch on 'module-plans' (code uses 'module-gpr')."
+}
